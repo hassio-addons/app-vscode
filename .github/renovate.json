@@ -50,13 +50,6 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/vscode/vscode.extensions$/"],
-      "matchStrings": ["emilast\\.LogFileHighlighter#(?<currentValue>.+)\\s"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "emilast/vscode-logfile-highlighter"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
       "matchStrings": ["esbenp\\.prettier-vscode#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "prettier/prettier-vscode",
@@ -74,21 +67,9 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/vscode/vscode.extensions$/"],
-      "matchStrings": [
-        "keesschollaart\\.vscode-home-assistant#(?<currentValue>.+)\\s"
-      ],
+      "matchStrings": ["frenck\\.spook#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
-      "depNameTemplate": "keesschollaart81/vscode-home-assistant",
-      "extractVersionTemplate": "^v(?<version>.*)$"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
-      "matchStrings": [
-        "lukas-tr\\.materialdesignicons-intellisense#(?<currentValue>.+)\\s"
-      ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "lukas-tr/vscode-materialdesignicons-intellisense",
+      "depNameTemplate": "frenck/spook",
       "extractVersionTemplate": "^v(?<version>.*)$"
     },
     {
@@ -97,14 +78,6 @@
       "matchStrings": ["redhat\\.vscode-yaml#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "redhat-developer/vscode-yaml"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
-      "matchStrings": ["usernamehw\\.errorlens#(?<currentValue>.+)\\s"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "usernamehw/vscode-error-lens",
-      "extractVersionTemplate": "^v(?<version>.*)$"
     }
   ],
   "packageRules": [

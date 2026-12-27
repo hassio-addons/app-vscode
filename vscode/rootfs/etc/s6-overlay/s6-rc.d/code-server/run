@@ -24,7 +24,7 @@ options+=(--disable-update-check)
 # Disable code authentication, we use HA authentication
 options+=(--auth none)
 
-# Export env variables for the Home Assistant extension
+# Export env variables for Spook, to connect to Home Assistant
 export HASS_SERVER="http://supervisor/core"
 export HASS_TOKEN="${SUPERVISOR_TOKEN:-}"
 

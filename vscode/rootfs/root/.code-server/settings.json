@@ -2,8 +2,7 @@
   "files.associations": {
     "*.dash": "yaml",
     "**/esphome/*.yaml": "esphome",
-    "**/esphome/**/*.yaml": "esphome",
-    "*.yaml": "home-assistant"
+    "**/esphome/**/*.yaml": "esphome"
   },
   "files.watcherExclude": {
     ".nfs**": true,
@@ -76,11 +75,11 @@
       "strings": true
     }
   },
-  "[home-assistant]": {
+  "[spook-yaml]": {
     "editor.autoIndent": "full",
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "frenck.spook",
     "editor.formatOnSave": true,
     "editor.formatOnPaste": true
   },

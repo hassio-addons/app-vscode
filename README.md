@@ -23,9 +23,10 @@ gives you a Visual Studio Code experience straight from the browser. It allows
 you to edit your Home Assistant configuration directly from your web browser,
 directly from within the Home Assistant frontend.
 
-The app has the Home Assistant, MDI icons and YAML extensions pre-installed
-and pre-configured right out of the box. This means that auto-completion works
-instantly, without the need for configuring anything.
+The app has the [Spook][spook] and YAML extensions pre-installed and
+pre-configured right out of the box. With the Spook integration installed in
+Home Assistant, auto-completion knows your own entities, areas, actions and
+icons.
 
 [:books: Read the full app documentation][docs]
 
@@ -114,3 +115,4 @@ SOFTWARE.
 [releases-shield]: https://img.shields.io/github/release/hassio-addons/app-vscode.svg
 [releases]: https://github.com/hassio-addons/app-vscode/releases
 [repository]: https://github.com/hassio-addons/repository
+[spook]: https://spook.boo
