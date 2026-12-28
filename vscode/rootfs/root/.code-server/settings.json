@@ -63,6 +63,7 @@
     "!include_dir_merge_named scalar",
     "!include_dir_named scalar",
     "!include scalar",
+    "!input scalar",
     "!secret scalar"
   ],
   "[yaml]": {
