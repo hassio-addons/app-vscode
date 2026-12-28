@@ -22,6 +22,7 @@ readonly -a PREVIOUS_DEFAULT_CONFIG_HASHES=(
     dbe905f0935b2fea8bb5ba379bff78db9d056ea6d0965c68aa9b07938a52cbbf117186452b2b6c766aa4cf93cc3494ad91b763e8500e515e41d8cde31a3821ae
     2212babaa9dc46d38ba239052c9c05151abe517cc8b493d0d351a96bf70c1efa4f7479f6ed0b75811429ba649906eb5657d73b0732b460e718a5c66603dcdbda
     4af003224345302a7f04cf40703554da5a1d8baba512dcb16cf50147f33cf06199f9ef1ddde5a2ecbc5e923ca02d1316ae62588aa9fc439a6cd994576a2b019d
+    e963847a9320db373d5847d75e69134bca7bb03c37d5210abaa0723d2e617511795f27e502c3d79da24c061edb00744d6c39839a020d8e87b76fdabd829763f1
 )
 
 if bashio::config.has_value 'config_path'; then
@@ -67,4 +68,15 @@ fi
 current=$(sha512sum /data/vscode/User/settings.json|cut -d " " -f 1)
 if [[ " ${PREVIOUS_DEFAULT_CONFIG_HASHES[*]} " == *" ${current} "* ]]; then
     cp /root/.code-server/settings.json /data/vscode/User/settings.json
+fi
+
+# Spook replaces the Home Assistant Config Helper, and has its own language for
+# Home Assistant files. In settings that somebody changed, the old language is
+# still there. It no longer exists, so those files would open as plain text.
+# Leave it alone when somebody installed the Config Helper themselves.
+if ! compgen -G '/data/vscode/extensions/keesschollaart.vscode-home-assistant-*' > /dev/null; then
+    sed -i --follow-symlinks -E \
+        -e 's/("[^"]*\.ya?ml"[[:space:]]*:[[:space:]]*)"home-assistant"/\1"spook-yaml"/g' \
+        -e 's/"\[home-assistant\]"/"[spook-yaml]"/g' \
+        /data/vscode/User/settings.json
 fi
