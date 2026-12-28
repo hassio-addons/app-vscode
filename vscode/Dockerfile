@@ -15,6 +15,9 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Copy Python requirements file
 COPY requirements.txt /tmp/requirements.txt
 
+# Copy in what makes webviews work over plain HTTP
+COPY webviews_over_http.py /tmp/webviews_over_http.py
+
 # Copy in extensions list
 COPY vscode.extensions /root/vscode.extensions
 
@@ -62,6 +65,8 @@ RUN \
     && tar zxvf \
         /tmp/code.tar.gz \
         --strip 1 -C /usr/local/lib/code-server \
+    \
+    && python3 /tmp/webviews_over_http.py /usr/local/lib/code-server \
     \
     && ln -s /usr/local/lib/code-server/bin/code-server /usr/local/bin/code-server \
     \
