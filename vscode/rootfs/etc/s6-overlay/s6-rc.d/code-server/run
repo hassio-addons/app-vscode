@@ -24,6 +24,14 @@ options+=(--disable-update-check)
 # Disable code authentication, we use HA authentication
 options+=(--auth none)
 
+# The workspace is the configuration of the user. Without trust, Spook does not
+# connect to Home Assistant and leaves the files to the generic YAML extension.
+options+=(--disable-workspace-trust)
+
+# Every time Studio is opened, it starts a new extension host. Clean up those
+# of closed sessions after 10 minutes, instead of the default of 3 hours.
+options+=(--reconnection-grace-time 600)
+
 # Export env variables for Spook, to connect to Home Assistant
 export HASS_SERVER="http://supervisor/core"
 export HASS_TOKEN="${SUPERVISOR_TOKEN:-}"

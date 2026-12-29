@@ -161,6 +161,12 @@ packages:
   the entire filesystem, resulting in excessive CPU and memory usage. Always
   use `/config` (the default) or another specific directory. The app will
   prevent startup if the root directory is configured as the workspace.
+- Workspace Trust of VS Code is turned off, as the app is made to edit your own
+  configuration. Every folder you open in the app is trusted, so only open
+  folders with content you trust.
+- When your browser is disconnected for more than 10 minutes, for example
+  because your computer was asleep, you may have to reload the window. The app
+  cleans up closed sessions after that time to free up memory.
 - "Visual Studio Code is unable to watch for file changes in this large
   workspace" (error ENOSPC)
 
