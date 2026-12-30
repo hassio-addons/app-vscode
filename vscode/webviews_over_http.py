@@ -1,4 +1,4 @@
-"""Let the webviews of code-server work over plain HTTP.
+"""Let the webviews and chats of code-server work over plain HTTP.
 
 VS Code loads the files of a webview through a service worker. A browser only
 has those on a secure page, so on `http://homeassistant.local:8123` every
@@ -7,7 +7,13 @@ extensions like Spook.
 
 VS Code can show a webview without a service worker. This makes it do so on a
 page that is not secure, and points the addresses of files in the webview
-straight at code-server. On a secure page nothing changes.
+straight at code-server.
+
+The hashes of a browser are for secure pages too. VS Code makes them of the MCP
+servers, skills and instructions it gives to a chat, so without them that chat
+gets none. This makes the hashes itself on a page that is not secure.
+
+On a secure page nothing changes.
 
 Browsers keep the files of code-server for a year, and their address only
 changes with its version. So this gives them an address of their own too, or
@@ -35,6 +41,11 @@ HASH_CHECK = re.compile(
     r"""will not work\.[^"]*"\)"""
 )
 WITHOUT_HASH = 'return"insecure"'
+
+# Only the hashes. VS Code looks whether `crypto.subtle` is there to decide how to
+# keep sign-ins, so one that can do nothing else would break that.
+HASH = re.compile(r"(?<![\w.])crypto\.subtle\.digest\(")
+HASH_OVER_HTTP = "digestOverHttp("
 
 SWITCH = "this._options.disableServiceWorker&&("
 SWITCH_OVER_HTTP = (
@@ -103,6 +114,12 @@ def main() -> None:
         sys.exit(f"Expected one check for a secure page, found {len(checks)}")
     bundle = replace_once(bundle, checks[0], WITHOUT_HASH)
     bundle = replace_once(bundle, SWITCH, SWITCH_OVER_HTTP)
+
+    bundle, hashes = HASH.subn(HASH_OVER_HTTP, bundle)
+    if not hashes:
+        sys.exit("Expected code-server to make hashes, found none")
+    make_hashes = Path(__file__).with_name("digest_over_http.js")
+    bundle = make_hashes.read_text(encoding="utf-8") + bundle
 
     page = (source / PAGE).read_text(encoding="utf-8")
     old_hash = script_hash(page)

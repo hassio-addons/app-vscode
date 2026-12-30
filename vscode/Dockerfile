@@ -15,8 +15,8 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Copy Python requirements file
 COPY requirements.txt /tmp/requirements.txt
 
-# Copy in what makes webviews work over plain HTTP
-COPY webviews_over_http.py /tmp/webviews_over_http.py
+# Copy in what makes webviews and chats work over plain HTTP
+COPY digest_over_http.js webviews_over_http.py /tmp/
 
 # Copy in extensions list
 COPY vscode.extensions /root/vscode.extensions
