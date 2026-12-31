@@ -1,5 +1,5 @@
 ---
-name: Sync Labels
+name: Sync labels
 
 # yamllint disable-line rule:truthy
 on:
