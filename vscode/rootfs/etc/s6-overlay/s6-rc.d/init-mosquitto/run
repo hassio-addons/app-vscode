@@ -10,21 +10,21 @@ declare port
 declare username
 
 if bashio::services.available "mqtt"; then
-  host=$(bashio::services "mqtt" "host")
-  password=$(bashio::services "mqtt" "password")
-  port=$(bashio::services "mqtt" "port")
-  username=$(bashio::services "mqtt" "username")
+    host=$(bashio::services "mqtt" "host")
+    password=$(bashio::services "mqtt" "password")
+    port=$(bashio::services "mqtt" "port")
+    username=$(bashio::services "mqtt" "username")
 
-  mkdir -p /root/.config
-  {
-    echo "-h ${host}"
-    echo "--pw ${password}"
-    echo "--port ${port}"
-    echo "--username ${username}"
-  } > /root/.config/mosquitto_sub
+    mkdir -p /root/.config
+    {
+        echo "-h ${host}"
+        echo "--pw ${password}"
+        echo "--port ${port}"
+        echo "--username ${username}"
+    } > /root/.config/mosquitto_sub
 
-  ln -sf /root/.config/mosquitto_sub /root/.config/mosquitto_pub \
-    || bashio::log.warning 'Failed linking the mosquitto_pub configuration'
-  ln -sf /root/.config/mosquitto_sub /root/.config/mosquitto_rr \
-    || bashio::log.warning 'Failed linking the mosquitto_rr configuration'
+    ln -sf /root/.config/mosquitto_sub /root/.config/mosquitto_pub \
+        || bashio::log.warning 'Failed linking the mosquitto_pub configuration'
+    ln -sf /root/.config/mosquitto_sub /root/.config/mosquitto_rr \
+        || bashio::log.warning 'Failed linking the mosquitto_rr configuration'
 fi

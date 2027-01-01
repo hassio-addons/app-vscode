@@ -10,17 +10,17 @@ declare port
 declare username
 
 if bashio::services.available "mysql"; then
-  host=$(bashio::services "mysql" "host")
-  password=$(bashio::services "mysql" "password")
-  port=$(bashio::services "mysql" "port")
-  username=$(bashio::services "mysql" "username")
+    host=$(bashio::services "mysql" "host")
+    password=$(bashio::services "mysql" "password")
+    port=$(bashio::services "mysql" "port")
+    username=$(bashio::services "mysql" "username")
 
-  mkdir -p /etc/mysql/conf.d
-  {
-    echo "[client]"
-    echo "host=${host}"
-    echo "password=\"${password}\""
-    echo "port=${port}"
-    echo "user=\"${username}\""
-  } > /etc/mysql/conf.d/service.cnf
+    mkdir -p /etc/mysql/conf.d
+    {
+        echo "[client]"
+        echo "host=${host}"
+        echo "password=\"${password}\""
+        echo "port=${port}"
+        echo "user=\"${username}\""
+    } > /etc/mysql/conf.d/service.cnf
 fi

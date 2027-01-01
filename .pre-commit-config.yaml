@@ -1,0 +1,100 @@
+---
+# Checks and formatting for prek (https://prek.j178.dev).
+#
+# Check everything:            prek run --all-files
+# Check before every commit:   prek install
+
+# Files from others, where every space counts
+exclude: '\.(diff|nanorc|patch)$'
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: 95bfc3e4fe1aaeb838617a6f0c949684b2b84e91 # frozen: v3.10.3
+    hooks:
+      - id: prettier
+        types_or: [javascript, json, markdown, yaml]
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--strict]
+
+  - repo: https://github.com/AleksaC/hadolint-py
+    rev: ae2ce8b33f576a9529902ac5290c011bccc47dc5 # frozen: v2.20.0
+    hooks:
+      - id: hadolint
+        # Our Dockerfiles set Bash (or ash) as their shell, which Hadolint
+        # does not pick up. And a health check needs one for its "|| exit 1".
+        args:
+          - --ignore=DL3025
+          - --ignore=SC3009
+          - --ignore=SC3010
+          - --ignore=SC3037
+          - --ignore=SC3040
+
+  - repo: local
+    hooks:
+      # The normal hooks for these two do not recognise Bashio scripts, so these
+      # look for shell scripts by their shebang, or a name that ends with .sh.
+      - id: shfmt
+        name: shfmt
+        language: python
+        additional_dependencies: [shfmt-py==4.3.0]
+        types: [text]
+        entry: |
+          bash -c '
+            scripts=$(awk "FNR == 1 && (/^#!.*(bashio|sh)( |$)/ || FILENAME ~ /[.]sh$/) { print FILENAME } { nextfile }" "$@")
+            [ -z "${scripts}" ] || shfmt --language-dialect bash --indent 4 --case-indent \
+              --binary-next-line --space-redirects --write ${scripts}
+          ' --
+      - id: shellcheck
+        name: shellcheck
+        language: python
+        additional_dependencies: [shellcheck-py==0.12.0.1]
+        types: [text]
+        entry: |
+          bash -c '
+            scripts=$(awk "FNR == 1 && (/^#!.*(bashio|sh)( |$)/ || FILENAME ~ /[.]sh$/) { print FILENAME } { nextfile }" "$@")
+            [ -z "${scripts}" ] || shellcheck --shell=bash ${scripts}
+          ' --
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # frozen: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
+    hooks:
+      - id: codespell
+        args: ["--ignore-words-list=hass,implementors,sting"]
+        # Generated files, other languages, and settings that come from others
+        exclude: '(^|/)package-lock\.json$|/translations/(?!en\.)|/rootfs/etc/.*\.(conf|ini)$'
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: a8821fe59d8acea05adef9c37bbe982230518200 # frozen: v1.34.0
+    hooks:
+      - id: zizmor
