@@ -81,10 +81,13 @@ Set `workspace_trust: true` and restart the app to let VS Code manage
 [Workspace Trust][workspace-trust]. Your VS Code settings and saved trust
 decisions still apply.
 
-In Restricted Mode, Spook cannot connect to Home Assistant. If you have
-reviewed your configuration folder (usually `/config`), open the Command
-Palette and run **Workspaces: Manage Workspace Trust** to trust that folder.
-This also trusts its subfolders.
+In Restricted Mode, Spook cannot connect to Home Assistant. The app opens
+the folder set by `config_path` (`/config` by default).
+
+Review the folder currently open in VS Code and its contents before
+trusting it. Trusting a parent folder such as `/root` also trusts all its
+subfolders. To trust the open folder, run **Workspaces: Manage Workspace Trust**
+from the Command Palette.
 
 ### Option: `packages`
 
