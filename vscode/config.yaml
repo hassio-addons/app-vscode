@@ -44,6 +44,7 @@ options:
 schema:
   log_level: list(trace|debug|info|notice|warning|error|fatal)?
   config_path: str?
+  workspace_trust: bool?
   packages:
     - str
   init_commands:

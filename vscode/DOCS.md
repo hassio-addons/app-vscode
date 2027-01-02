@@ -35,6 +35,7 @@ Example app configuration:
 ```yaml
 log_level: info
 config_path: /share/my_path
+workspace_trust: false
 packages:
   - mariadb-client
 init_commands:
@@ -70,6 +71,20 @@ to `/root` then all the common folders of HA such as `/config`, `/ssl`,
 `/share`, etc. will appear as subfolders for each access.
 
 When not configured, the app will automatically use the default: `/config`
+
+### Option: `workspace_trust`
+
+If you omit this option or set it to `false`, Studio Code Server trusts
+all folders you open so Spook can connect to Home Assistant on first use.
+
+Set `workspace_trust: true` and restart the app to let VS Code manage
+[Workspace Trust][workspace-trust]. Your VS Code settings and saved trust
+decisions still apply.
+
+In Restricted Mode, Spook cannot connect to Home Assistant. If you have
+reviewed your configuration folder (usually `/config`), open the Command
+Palette and run **Workspaces: Manage Workspace Trust** to trust that folder.
+This also trusts its subfolders.
 
 ### Option: `packages`
 
@@ -161,9 +176,8 @@ packages:
   the entire filesystem, resulting in excessive CPU and memory usage. Always
   use `/config` (the default) or another specific directory. The app will
   prevent startup if the root directory is configured as the workspace.
-- Workspace Trust of VS Code is turned off, as the app is made to edit your own
-  configuration. Every folder you open in the app is trusted, so only open
-  folders with content you trust.
+- By default, every folder you open is trusted. Only open folders you trust
+  or enable the `workspace_trust` option to manage trust in VS Code.
 - When your browser is disconnected for more than 10 minutes, for example
   because your computer was asleep, you may have to reload the window. The app
   cleans up closed sessions after that time to free up memory.
@@ -252,3 +266,4 @@ SOFTWARE.
 [releases]: https://github.com/hassio-addons/app-vscode/releases
 [semver]: https://semver.org/spec/v2.0.0
 [spook]: https://spook.boo
+[workspace-trust]: https://code.visualstudio.com/docs/editing/workspaces/workspace-trust
