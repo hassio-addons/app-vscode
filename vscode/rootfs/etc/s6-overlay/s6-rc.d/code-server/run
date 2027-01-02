@@ -24,9 +24,10 @@ options+=(--disable-update-check)
 # Disable code authentication, we use HA authentication
 options+=(--auth none)
 
-# The workspace is the configuration of the user. Without trust, Spook does not
-# connect to Home Assistant and leaves the files to the generic YAML extension.
-options+=(--disable-workspace-trust)
+# Trust the configuration by default so Spook can connect on first use.
+if ! bashio::config.true 'workspace_trust'; then
+    options+=(--disable-workspace-trust)
+fi
 
 # Every time Studio is opened, it starts a new extension host. Clean up those
 # of closed sessions after 10 minutes, instead of the default of 3 hours.
